@@ -1,0 +1,31 @@
+<style>
+    /* ---------- Compare: spec sheet ---------- */
+    .cs-head { margin-top: 40px; }
+    .cs-head h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    .cs-head h2 span { color: var(--soft); font-weight: 400; }
+    .updated { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem; color: var(--soft); }
+    .updated span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #5BBF50; margin-right: 8px; }
+    .specs-card { margin-top: 16px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow-1); overflow: hidden; }
+    .specs { width: 100%; min-width: 640px; border-collapse: collapse; }
+    .specs thead th { background: var(--tint); padding: 14px 16px; text-align: center; font-weight: 600; }
+    .specs thead th:first-child, .specs tbody th { text-align: left; }
+    .specs tbody th { padding: 12px 16px; font-weight: 400; color: var(--muted); }
+    .specs td { padding: 12px 16px; text-align: center; border-top: 1px solid var(--rule-soft); }
+    .specs tbody th { border-top: 1px solid var(--rule-soft); }
+    .specs tr.grp th { background: #FAF9FF; font-size: 0.875rem; color: var(--ink); font-weight: 600; }
+    .specs tr.grp small { font-weight: 400; color: var(--soft); }
+    .specs .yes { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 9999px; background: #DDF5D8; color: var(--up); font-size: 0.75rem; font-weight: 700; } .specs .no { color: var(--soft); }
+</style>
+    <!-- ===== COMPARE (spec sheet): property rows x model columns. Use "—" for no data and "✓" for yes. Group rows via tr.grp. ===== -->
+    <section aria-labelledby="cs-title">
+      <div class="cs-head">
+        <h2 id="cs-title">[Model A] vs [Model B] <span>+ 1 other</span></h2>
+        <div class="updated"><span>Evals updated [EDIT: date]</span><span>Pricing updated [EDIT: date]</span></div>
+      </div>
+      <div class="specs-card"><div class="table-wrap" role="region" aria-label="Spec comparison" tabindex="0">
+        <table class="specs">
+          <thead><tr><th scope="col">Property</th><th scope="col">[Model A]</th><th scope="col">[Model B]</th><th scope="col">[Model C]</th></tr></thead>
+          <tbody><tr><th scope="row">Organization</th><td>[Org A]</td><td>[Org A]</td><td>[Org B]</td></tr><tr><th scope="row">Category</th><td>Closed</td><td>Closed</td><td>Open</td></tr><tr><th scope="row">Context window</th><td>1.0M</td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td>1.1M</td></tr><tr><th scope="row">License</th><td>Proprietary</td><td>Proprietary</td><td>Apache-2.0</td></tr><tr class="grp"><th scope="rowgroup" colspan="4">Pricing <small>per 1M tokens</small></th></tr><tr><th scope="row">Input $/1M</th><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td>$1.00</td></tr><tr><th scope="row">Output $/1M</th><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td>$5.00</td></tr><tr class="grp"><th scope="rowgroup" colspan="4">Capabilities</th></tr><tr><th scope="row">Chart Q&amp;A</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td></tr><tr><th scope="row">Document Q&amp;A</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td></tr><tr><th scope="row">Image tagging</th><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td><td><span class="no" aria-hidden="true">—</span><span class="sr">No data</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">Yes</span></td></tr></tbody>
+        </table>
+      </div></div>
+    </section>

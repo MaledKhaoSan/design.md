@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;1,400&family=Sarabun:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Light only by default (follows design.md). Dark exists only if <html data-theme="dark"> is set on purpose; the OS setting is ignored. */
+    :root {
+      --paper:       #f7fafc;
+      --paper-2:     #ebeef0;
+      --card:        #ffffff;
+      --ink:         #181c1e;
+      --muted:       #44474a;
+      --soft:        #5d5e61;
+      --rule:        rgba(24,28,30,0.12);
+      --accent:      #5644d0;
+      --accent-tint: rgba(86,68,208,0.08);
+      --on-accent:   #ffffff;
+      --up:          #2b6a24;   /* mint text, 6.6:1 on white */
+      --down:        #c4362a;
+      --tint:        #F5F3FF;   /* lavender wash: table heads, group rows */
+      --track:       #EFF2F5;   /* empty part of any bar */
+      --rule-soft:   rgba(24,28,30,0.06);
+      --pill-lilac:  #D9D7F8;
+      --pill-sky:    #D2ECFE;
+      --pill-mint:   #DDF5D8;
+      --pill-blush:  #FCE3DD;
+      --shadow-1:    0 8px 24px -4px rgba(30,40,60,0.04), 0 2px 6px -1px rgba(30,40,60,0.02);
+      --font-sans:   'Inter', 'Sarabun', system-ui, sans-serif;
+      --font-title:  'Montserrat', 'Sarabun', system-ui, sans-serif;
+      --font-mono:   'Geist Mono', ui-monospace, monospace;
+    }
+    :root[data-theme="dark"] {
+      --paper:#181c1e; --paper-2:#2d3133; --card:#22272a; --ink:#f7fafc; --muted:#c5c6ca;
+      --soft:#9a9da1; --rule:rgba(247,250,252,0.12); --accent:#a89cff;
+      --accent-tint:rgba(168,156,255,0.12); --on-accent:#06080a; --up:#6fd08c; --down:#ff8a80;
+      --shadow-1:0 8px 24px -4px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper) linear-gradient(135deg, #EDF5F9 0%, #f7fafc 45%, #FDF2F0 100%) fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .page { max-width: 1080px; margin: 0 auto; padding: 48px 16px 80px; }
+
+    /* ---------- Header ---------- */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 4vw + 0.5rem, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
+      max-width: 22ch;
+    }
+    .lede { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: 1.0625rem; }
+    .meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 9999px;
+      font-size: 0.8125rem; font-weight: 500; color: var(--ink);
+      background: var(--pill-lilac);
+    }
+    .pill.sky   { background: var(--pill-sky); }
+    .pill.mint  { background: var(--pill-mint); }
+    .pill.blush { background: var(--pill-blush); }
+    :root[data-theme="dark"] .pill { color: #181c1e; }
+
+    .table-wrap { overflow-x: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Badges (shared). Pastel fill + deep same-hue text, no border. ---------- */
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; background: #E8E0F9; color: #4029ba; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; opacity: .7; }
+    .badge.plain::before { display: none; }
+    .badge.lilac { background: #E8E0F9; color: #4029ba; }
+    .badge.sky   { background: #D2ECFE; color: #00497a; }
+    .badge.mint  { background: #DDF5D8; color: #2b6a24; }
+    .badge.blush { background: #FCE3DD; color: #8c3a28; }
+    .badge.dark  { background: #1E2022; color: #ffffff; }
+
+    /* @slot:css */
+
+    /* ---------- Article: white document frame (Notion / editorial) ---------- */
+    .doc {
+      margin-top: 56px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-1);
+      padding: 40px 20px 56px;
+    }
+    @media (min-width: 900px) { .doc { padding: 56px 64px 72px; } }
+    .doc-head { max-width: 72ch; } /* left-aligned to the card edge, same as the TOC */
+    .doc-meta { display: flex; align-items: center; gap: 12px; font-size: 0.8125rem; color: var(--soft); }
+    .doc-tag { padding: 2px 8px; border: 1px solid var(--ink); border-radius: 4px; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+    .doc-title { margin-top: 20px; font-family: var(--font-title); font-size: clamp(1.75rem, 2.5vw + 0.75rem, 2.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+    .doc-lede { margin-top: 16px; font-size: 1.1875rem; line-height: 1.6; color: var(--muted); }
+    .doc hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 40px 0; }
+
+    .article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    @media (min-width: 1000px) {
+      .article { grid-template-columns: 168px minmax(0, 72ch); justify-content: start; gap: 56px; }
+    }
+    .toc { font-size: 0.8125rem; }
+    @media (min-width: 1000px) { .toc { position: sticky; top: 24px; align-self: start; } }
+    .toc h2 { font-size: 0.75rem; font-weight: 600; color: var(--soft); margin-bottom: 8px; }
+    .toc ol { list-style: none; border-left: 1px solid var(--rule-soft); }
+    .toc a { display: block; margin-left: -1px; padding: 6px 12px; border-left: 2px solid transparent; color: var(--soft); text-decoration: none; }
+    .toc a:hover, .toc a:focus-visible { color: var(--ink); border-left-color: #6C5CE7; outline: none; }
+
+    .prose { font-size: 1.0625rem; line-height: 1.8; color: #2d3133; }
+    .prose h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; color: var(--ink); margin: 56px 0 16px; scroll-margin-top: 24px; }
+    .prose h2:first-child { margin-top: 0; }
+    .prose p { margin-bottom: 20px; }
+    .prose ul { margin: 0 0 20px 1.25rem; }
+    .prose li { margin-bottom: 8px; padding-left: 4px; }
+    .prose li::marker { color: #6C5CE7; }
+    .prose a { color: var(--ink); text-decoration: underline; text-decoration-color: #c6bfff; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .prose a:hover { text-decoration-color: #6C5CE7; }
+    .prose strong { color: var(--ink); }
+    .prose code { font-family: var(--font-mono); font-size: 0.875em; background: var(--tint); padding: 2px 6px; border-radius: 6px; }
+    .callout { display: flex; gap: 12px; margin: 28px 0; padding: 20px 24px; border-radius: 16px; background: var(--tint); line-height: 1.7; }
+    .callout::before { content: ""; flex: none; width: 4px; border-radius: 9999px; background: #6C5CE7; }
+    .callout strong { display: block; font-family: var(--font-title); font-size: 0.9375rem; margin-bottom: 4px; }
+    .prose figure { margin: 32px 0; }
+    .prose figcaption { margin-top: 8px; font-size: 0.8125rem; color: var(--soft); }
+    .method { width: 100%; border-collapse: collapse; margin: 8px 0 28px; font-size: 0.9375rem; line-height: 1.5; }
+    .method th { text-align: left; font-weight: 600; font-size: 0.8125rem; color: var(--muted); background: var(--tint); }
+    .method th, .method td { padding: 10px 14px; border-bottom: 1px solid var(--rule-soft); }
+    .method th:first-child { border-radius: 10px 0 0 10px; } .method th:last-child { border-radius: 0 10px 10px 0; }
+
+    footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--soft); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bar > i { transition: width .4s ease; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ===== HEADER: replace everything marked [EDIT] ===== -->
+    <header>
+      <p class="eyebrow">Eval · [EDIT: benchmark name] · [EDIT: Month YYYY]</p>
+      <h1>[EDIT: ชื่อบทความ / headline ที่บอกข้อสรุป]</h1>
+      <p class="lede">[EDIT: 1–2 ประโยคสรุปผล เช่น โมเดลไหนนำ และข้อค้นพบหลักคืออะไร]</p>
+      <div class="meta">
+        <span class="pill">[EDIT: N models]</span>
+        <span class="pill sky">[EDIT: N tasks]</span>
+        <span class="pill mint">[EDIT: อัปเดตล่าสุด]</span>
+      </div>
+    </header>
+
+    <!-- @slot:components -->
+
+    <!-- ===== ARTICLE: white document frame. doc-head = tag, date, title, lede. Keep TOC hrefs and h2 ids in sync. ===== -->
+    <section class="doc" aria-labelledby="doc-title">
+      <div class="doc-head">
+        <div class="doc-meta"><span class="doc-tag">[EDIT: Eval report]</span><time datetime="YYYY-MM-DD">[EDIT: วันที่เผยแพร่]</time></div>
+        <h2 class="doc-title" id="doc-title">[EDIT: ชื่อบทความ]</h2>
+        <p class="doc-lede">[EDIT: 2–3 ประโยคบอกว่าบทความนี้ตอบคำถามอะไร และผู้อ่านจะได้อะไร]</p>
+      </div>
+      <hr>
+      <div class="article">
+        <nav class="toc" aria-label="สารบัญ">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#summary">สรุปผล</a></li>
+            <li><a href="#method">วิธีประเมิน</a></li>
+            <li><a href="#findings">ข้อค้นพบ</a></li>
+            <li><a href="#caveats">ข้อจำกัด</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h2 id="summary">สรุปผล</h2>
+          <p>[EDIT: ย่อหน้าแรก — ผลลัพธ์หลักและเหตุผลที่ผู้อ่านควรสนใจ]</p>
+          <div class="callout"><div><strong>Key takeaway</strong>[EDIT: ข้อสรุปเดียวที่อยากให้จำ]</div></div>
+
+          <h2 id="method">วิธีประเมิน</h2>
+          <p>[EDIT: อธิบาย dataset, metric, และวิธีรัน]</p>
+          <table class="method">
+            <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Dataset</td><td>[EDIT]</td></tr>
+              <tr><td>Metric</td><td>[EDIT]</td></tr>
+              <tr><td>Runs / seeds</td><td>[EDIT]</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="findings">ข้อค้นพบ</h2>
+          <ul>
+            <li>[EDIT: finding 1]</li>
+            <li>[EDIT: finding 2]</li>
+            <li>[EDIT: finding 3]</li>
+          </ul>
+          <figure>
+            <!-- [EDIT: วาง diagram จาก /diagram-design หรือรูปประกอบตรงนี้] -->
+            <figcaption>[EDIT: คำบรรยายภาพ]</figcaption>
+          </figure>
+
+          <h2 id="caveats">ข้อจำกัด</h2>
+          <p>[EDIT: สิ่งที่ eval นี้ไม่ได้วัด หรือข้อควรระวังในการตีความ]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- @slot:after-article -->
+
+    <footer>[EDIT: แหล่งข้อมูล · วันที่รัน · ลิงก์ reproduce]</footer>
+  </main>
+</body>
+</html>

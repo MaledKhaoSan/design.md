@@ -92,6 +92,7 @@ The pattern owns semantic primitives and its tighter budget; the type owns layou
 | States + transitions + guards | **State machine** | [type-state.md](references/type-state.md) |
 | Entities + fields + relationships | **ER / data model** | [type-er.md](references/type-er.md) |
 | A short ordered method with numbered stages, icons, and brief explanations | **Steps** | [type-steps.md](references/type-steps.md) |
+| An eval or benchmark write-up: leaderboard first, article after ("Eval Blog") | **Eval Blog** | [type-eval-blog.md](references/type-eval-blog.md) |
 | Events positioned in time | **Timeline** | [type-timeline.md](references/type-timeline.md) |
 | Cross-functional process with handoffs | **Swimlane** | [type-swimlane.md](references/type-swimlane.md) |
 | Two-axis positioning / prioritization | **Quadrant** | [type-quadrant.md](references/type-quadrant.md) |

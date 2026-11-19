@@ -1,0 +1,94 @@
+<style>
+    /* ---------- Leaderboard ---------- */
+    .board {
+      margin-top: 40px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-1);
+      padding: 24px;
+    }
+    .board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    .board-head h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    .board-head p { font-size: 0.8125rem; color: var(--soft); }
+    .lb table { width: 100%; border-collapse: collapse; min-width: 560px; font-variant-numeric: tabular-nums; }
+    .lb caption { text-align: left; }
+    .lb th {
+      text-align: left; font-family: var(--font-mono);
+      font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--soft); padding: 8px 12px; border-bottom: 1px solid var(--rule-soft);
+    }
+    .lb td { padding: 12px; border-bottom: 1px solid var(--rule-soft); vertical-align: middle; }
+    .lb tbody tr:last-child td { border-bottom: 0; }
+    .lb th.num, .lb td.num { text-align: right; }
+    .lb th:first-child, .lb td:first-child { width: 1%; white-space: nowrap; }
+    .rank {
+      display: inline-grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 9999px;
+      font-size: 0.8125rem; font-weight: 600; background: var(--tint); color: #4029ba;
+    }
+    .lb tr.top .rank { background: var(--accent); color: var(--on-accent); }
+    .model { font-weight: 600; }
+    .model small { display: block; font-weight: 400; color: var(--soft); font-size: 0.75rem; }
+    .score-cell { min-width: 180px; }
+    .score { display: flex; align-items: center; gap: 12px; }
+    .bar { flex: 1; height: 6px; border-radius: 9999px; background: var(--track); overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 9999px; background: var(--accent); }
+    .lb tr:not(.top) .bar > i { background: #c6bfff; }
+    .score b { min-width: 3.5ch; text-align: right; font-weight: 600; }
+    .delta { font-size: 0.8125rem; font-weight: 500; }
+    .delta.up::before   { content: "▲ "; }
+    .delta.down::before { content: "▼ "; }
+    .delta.up   { color: var(--up); }
+    .delta.down { color: var(--down); }
+    .delta.flat { color: var(--soft); }
+
+
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+    <!-- ===== LEADERBOARD: 5–10 rows. Row 1 gets class="top". ===== -->
+    <section class="board lb-wrap" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Leaderboard</h2>
+        <p>[EDIT: metric, เช่น accuracy % · สูงกว่าดีกว่า]</p>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Leaderboard table" tabindex="0">
+        <table class="lb">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Model</th>
+              <th scope="col" class="score-cell">Score</th>
+              <th scope="col" class="num">Δ vs prev</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="top">
+              <td><span class="rank">1</span></td>
+              <td class="model">[Model A]<small>[provider · version]</small></td>
+              <td class="score-cell"><div class="score"><div class="bar"><i style="width:92%"></i></div><b>92.0</b></div></td>
+              <td class="num"><span class="delta up">2.1</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">2</span></td>
+              <td class="model">[Model B]<small>[provider · version]</small></td>
+              <td class="score-cell"><div class="score"><div class="bar"><i style="width:88%"></i></div><b>88.4</b></div></td>
+              <td class="num"><span class="delta flat">0.0</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">3</span></td>
+              <td class="model">[Model C]<small>[provider · version]</small></td>
+              <td class="score-cell"><div class="score"><div class="bar"><i style="width:81%"></i></div><b>81.7</b></div></td>
+              <td class="num"><span class="delta down">1.3</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank">4</span></td>
+              <td class="model">[Model D]<small>[provider · version]</small></td>
+              <td class="score-cell"><div class="score"><div class="bar"><i style="width:74%"></i></div><b>74.2</b></div></td>
+              <td class="num"><span class="delta up">4.8</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+

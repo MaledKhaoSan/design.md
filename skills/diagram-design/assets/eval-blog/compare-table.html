@@ -1,0 +1,64 @@
+<style>
+    /* ---------- Compare ---------- */
+    .section-title { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    .compare { margin-top: 40px; }
+    .picks { margin-top: 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .pick { border-radius: 20px; padding: 20px; color: #181c1e; }
+    .pick.lilac { background: var(--pill-lilac); } .pick.sky { background: var(--pill-sky); } .pick.mint { background: var(--pill-mint); }
+    .pick .k { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
+    .pick .n { margin-top: 8px; font-weight: 600; }
+    .pick .v { margin-top: 4px; font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+    .cmp-card { margin-top: 24px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); padding: 8px 24px 24px; }
+    .cmp { width: 100%; min-width: 960px; border-collapse: collapse; table-layout: fixed; }
+    .cmp th, .cmp td { padding: 16px 16px 16px 0; vertical-align: top; text-align: left; border-bottom: 1px solid var(--rule-soft); }
+    .cmp tbody tr:last-child > * { border-bottom: 0; }
+    .cmp thead th { border-bottom: 1px solid var(--rule-soft); padding-top: 24px; font-family: var(--font-sans); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .cmp thead th:first-child { width: 120px; }
+    .cmp tbody th { width: 120px; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--soft); padding-top: 20px; }
+    .mhead { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .mi { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--pill-lilac); color: #181c1e; }
+    .mi img { width: 24px; height: 24px; object-fit: contain; border-radius: 6px; }
+    .mi svg { width: 22px; height: 22px; }
+    .mi.sky { background: var(--pill-sky); } .mi.mint { background: var(--pill-mint); } .mi.blush { background: var(--pill-blush); }
+    .cmp thead th { container-type: inline-size; }
+    /* One line, never wraps: shrinks with the column (16px down to 12px), then ellipsis. Full name lives in title="". */
+    .mname { font-family: var(--font-title); font-size: clamp(0.75rem, 7.5cqi, 1rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .mhead > div { min-width: 0; max-width: 100%; }
+    .mtag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mtag { display: block; margin-top: 4px; font-family: var(--font-sans); font-weight: 400; font-size: 0.75rem; line-height: 1.4; color: var(--soft); letter-spacing: 0; }
+    .cmp .badge { margin-top: 8px; }
+    .metric { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .note { margin-top: 6px; font-size: 0.8125rem; color: var(--muted); }
+    .pc { list-style: none; display: grid; gap: 8px; font-size: 0.875rem; }
+    .pc li { position: relative; padding-left: 20px; }
+    .pc li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+    .pc.pro li::before { content: "+"; color: var(--up); }
+    .pc.con li::before { content: "\2212"; color: var(--down); }
+    .cmp .val { font-weight: 600; }
+    .cmp .sub { margin-top: 4px; font-size: 0.8125rem; color: var(--muted); }
+</style>
+    <!-- ===== COMPARE: model columns x attribute rows. Add/remove columns freely (3-5). Add rows for new attributes. ===== -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <h2 class="section-title" id="compare-title">เปรียบเทียบโมเดล</h2>
+      <!-- [EDIT] 3 highlight cards: pick the 3 verdicts a reader should remember -->
+      <div class="picks">
+        <div class="pick lilac"><div class="k">แม่นสุด · Local LLM</div><div class="n">Typhoon OCR 2 (2B)</div><div class="v">CER 0.27%</div></div>
+        <div class="pick sky"><div class="k">แม่นสุด · Cloud</div><div class="n">Gemini 3.1 Flash-Lite</div><div class="v">CER 0.89%</div></div>
+        <div class="pick mint"><div class="k">เร็วสุด</div><div class="n">OpenThai 2.0 Markdown (iApp)</div><div class="v">1.37 วินาที/หน้า</div></div>
+      </div>
+      <div class="cmp-card">
+        <div class="table-wrap" role="region" aria-label="Model comparison table" tabindex="0">
+          <table class="cmp">
+            <thead><tr><th scope="col"><span class="sr">Attribute</span></th><th scope="col"><div class="mhead"><span class="mi lilac" aria-hidden="true"><img src="{{icon:typhoon}}" alt=""></span><div><div class="mname" title="Typhoon OCR 2 (2B)">Typhoon OCR 2</div><span class="mtag">SCB 10X · 2B · Local</span></div></div></th><th scope="col"><div class="mhead"><span class="mi sky" aria-hidden="true"><img src="{{icon:gemini}}" alt=""></span><div><div class="mname" title="Gemini 3.1 Flash-Lite">Gemini 3.1 Flash-Lite</div><span class="mtag">Google · Cloud API</span></div></div></th><th scope="col"><div class="mhead"><span class="mi mint" aria-hidden="true"><img src="{{icon:azure}}" alt=""></span><div><div class="mname" title="Azure Document Intelligence · Layout">Azure Layout</div><span class="mtag">Microsoft · Cloud API</span></div></div></th><th scope="col"><div class="mhead"><span class="mi blush" aria-hidden="true"><img src="{{icon:openthai}}" alt=""></span><div><div class="mname" title="OpenThai 2.0 Markdown (iApp)">OpenThai 2.0</div><span class="mtag">iApp · 0.63B · Local</span></div></div></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy (CER)</th><td><div class="metric">0.27%</div><span class="badge lilac">แม่นสุดใน Local</span></td><td><div class="metric">0.89%</div><span class="badge sky">แม่นสุดใน Cloud</span></td><td><div class="metric">1.43%</div></td><td><div class="metric">2.07%</div><span class="badge mint">เร็วที่สุด</span></td></tr>
+              <tr><th scope="row">ข้อดี</th><td><ul class="pc pro"><li>แม่นที่สุดในกลุ่ม</li><li>อ่านตารางได้ และบอกตำแหน่งข้อความ</li><li>ติดตั้งใช้เองได้ ข้อมูลไม่ออกนอกองค์กร</li></ul></td><td><ul class="pc pro"><li>อ่านข้อความครบที่สุด (หาย/เกินน้อยสุด)</li><li>18 จาก 26 หน้าถูกทุกตัวอักษร (มากที่สุด)</li><li>ใช้ได้ทันที ไม่ต้องติดตั้ง</li></ul></td><td><ul class="pc pro"><li>แยกหัวเรื่อง ตาราง ข้อความได้ครบ</li><li>ผิดน้อยและสม่ำเสมอ</li><li>บริการของ Microsoft</li></ul></td><td><ul class="pc pro"><li>เร็วที่สุด</li><li>โมเดลเล็กสุด (0.63B) ติดตั้งเองได้</li><li>ราคาถูกและชัดเจน</li></ul></td></tr>
+              <tr><th scope="row">ข้อเสีย</th><td><ul class="pc con"><li>ช้ากว่า OpenThai ราว 3 เท่า (4 วินาที เทียบกับ 1 วินาทีต่อหน้า)</li><li>แก้คำพิมพ์ผิดในเอกสารให้เอง ข้อความจึงไม่ตรงต้นฉบับเป๊ะ</li><li>ตัวเลข 0 ในช่องตัวเลขหายบางหน้า (15 ตัวใน 4 หน้า)</li></ul></td><td><ul class="pc con"><li>ต้องส่งเอกสารไป Google</li><li>JSON ผิดรูปได้ ต้องมีขั้นตอนซ่อม (2 จาก 26 หน้า)</li><li>ช้ากว่าตัวอื่นเล็กน้อย</li></ul></td><td><ul class="pc con"><li>อ่าน © เป็น @ ท้ายกระดาษทุกหน้า (26 จาก 26)</li><li>ตัวเลข 0 หายบางหน้า (45 ตัวใน 4 หน้า)</li><li>ต้องส่งเอกสารไป Microsoft</li></ul></td><td><ul class="pc con"><li>หน้าที่มีแต่หัวตารางหายเกือบทั้งหน้า (2 จาก 26)</li><li>ตัวเลข 0 หาย (21 ตัวใน 3 หน้า)</li><li>CER สูงสุดในกลุ่ม ลดเหลือ 1.35% เมื่อส่งภาพขาวดำ</li></ul></td></tr>
+              <tr><th scope="row">ความเร็ว / หน้า</th><td><div class="val">4 วินาที</div></td><td><div class="val">5 วินาที</div></td><td><div class="val">5 วินาที</div></td><td><div class="val">1 วินาที</div></td></tr>
+              <tr><th scope="row">ค่าใช้จ่าย</th><td><div class="val">ติดตั้งเอง: ไม่มีค่าต่อหน้า</div><div class="sub">ใช้ GPU 1 ใบ (4.4 GB รันบน V100 ได้) · API: ฟรี</div></td><td><div class="val">฿0.07/หน้า</div></td><td><div class="val">฿0.35/หน้า</div></td><td><div class="val">ติดตั้งเอง: ไม่มีค่าต่อหน้า</div><div class="sub">ใช้ GPU 1 ใบ (~8 GB) · API: ฿0.19/หน้า</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+

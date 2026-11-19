@@ -1,0 +1,31 @@
+<style>
+    /* ---------- Leaderboard: bench chart (colored bars, logo under each bar) ---------- */
+    .bn { margin-top: 40px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); padding: 24px 24px 8px; }
+    .bn-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .bn-head h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    .bn-key { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+    .bn-key i { width: 20px; height: 20px; border-radius: 4px; background: repeating-conic-gradient(var(--soft) 0 25%, var(--paper-2) 0 50%) 0 0 / 8px 8px; }
+    .bn-scroll { overflow-x: auto; }
+    .bn-cols { list-style: none; display: flex; align-items: flex-end; gap: 12px; min-width: 640px; height: 300px; padding-top: 8px;
+      background: repeating-linear-gradient(to top, transparent 0 74px, var(--rule) 74px 75px); border-bottom: 1px solid var(--rule); }
+    .bn-col { flex: 1 1 0; min-width: 44px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+    .bn-bar { width: 100%; height: var(--v); border-radius: 8px 8px 0 0; background: var(--c); display: grid; place-items: center; }
+    .bn-bar b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px rgba(0,0,0,.35); }
+    .bn-col.nopi .bn-bar { background: repeating-conic-gradient(var(--c) 0 25%, color-mix(in srgb, var(--c) 55%, #fff) 0 50%) 0 0 / 14px 14px; }
+    .bn-labels { list-style: none; display: flex; gap: 12px; min-width: 640px; }
+    .bn-labels li { flex: 1 1 0; min-width: 44px; }
+    .bn-logo { position: absolute; bottom: -40px; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--paper-2); font-size: 0.75rem; font-weight: 700; overflow: hidden; }
+    .bn-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .bn-name { position: absolute; top: calc(100% + 48px); right: 50%; transform-origin: right top; transform: rotate(-40deg); white-space: nowrap; font-size: 0.8125rem; color: var(--muted); }
+    .bn-wrap { padding-bottom: 130px; position: relative; }
+</style>
+    <!-- ===== LEADERBOARD (bench chart): 8-30 bars sorted desc. --c = brand color, .nopi = hatched (no public API). Put a logo in .bn-logo with an img whose src is the icon token (see build script docstring). ===== -->
+    <section class="bn" aria-labelledby="bn-title">
+      <div class="bn-head">
+        <h2 id="bn-title">Benchmark</h2>
+        <span class="bn-key"><i aria-hidden="true"></i>No publicly available API</span>
+      </div>
+      <div class="bn-scroll"><div class="bn-wrap">
+        <ol class="bn-cols" aria-label="Scores, highest first"><li class="bn-col" style="--v:65%;--c:#c17b5f"><div class="bn-bar"><b>65</b></div><span class="bn-logo" aria-hidden="true">A</span><span class="bn-name">Model A</span></li><li class="bn-col" style="--v:62%;--c:#222222"><div class="bn-bar"><b>62</b></div><span class="bn-logo" aria-hidden="true">B</span><span class="bn-name">Model B</span></li><li class="bn-col" style="--v:61%;--c:#55a95f"><div class="bn-bar"><b>61</b></div><span class="bn-logo" aria-hidden="true">C</span><span class="bn-name">Model C</span></li><li class="bn-col" style="--v:60%;--c:#55a95f"><div class="bn-bar"><b>60</b></div><span class="bn-logo" aria-hidden="true">D</span><span class="bn-name">Model D</span></li><li class="bn-col" style="--v:59%;--c:#c17b5f"><div class="bn-bar"><b>59</b></div><span class="bn-logo" aria-hidden="true">E</span><span class="bn-name">Model E</span></li><li class="bn-col nopi" style="--v:50%;--c:#3b82f6"><div class="bn-bar"><b>50</b></div><span class="bn-logo" aria-hidden="true">F</span><span class="bn-name">Model F</span></li><li class="bn-col" style="--v:46%;--c:#3478f6"><div class="bn-bar"><b>46</b></div><span class="bn-logo" aria-hidden="true">G</span><span class="bn-name">Model G</span></li><li class="bn-col" style="--v:36%;--c:#c17b5f"><div class="bn-bar"><b>36</b></div><span class="bn-logo" aria-hidden="true">H</span><span class="bn-name">Model H</span></li><li class="bn-col" style="--v:30%;--c:#f07b3a"><div class="bn-bar"><b>30</b></div><span class="bn-logo" aria-hidden="true">I</span><span class="bn-name">Model I</span></li><li class="bn-col" style="--v:18%;--c:#2b3aa8"><div class="bn-bar"><b>18</b></div><span class="bn-logo" aria-hidden="true">J</span><span class="bn-name">Model J</span></li></ol>
+      </div></div>
+    </section>

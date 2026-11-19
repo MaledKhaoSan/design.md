@@ -256,3 +256,42 @@ The shape hierarchy is organic and deeply softened, prioritizing rounded pill mo
 ### 6. Search Bar & Inputs
 - **Container**: Light grey container (`#F3F5F7`), no border, `9999px` radius, integrated circular search button with icon on the right edge.
 - **Typography**: Subdued placeholder text (`#94A3B8`) in `body-md`.
+
+### 7. Badges & Status Pills
+- **Shape**: Full pill (`9999px`), `3px 10px` padding, `label-md` (12px / 600), no border. Optional 6px leading dot in `currentColor`.
+- **Color rule**: pastel surface + deep text of the **same hue**. Never a tinted outline, never grey.
+  - Lilac: `#E8E0F9` / `#4029BA` (featured, NEW, best overall)
+  - Sky: `#D2ECFE` / `#00497A` (cloud, info)
+  - Mint: `#DDF5D8` / `#2B6A24` (best, fastest, success)
+  - Blush: `#FCE3DD` / `#8C3A28` (warning, weakest)
+  - Charcoal: `#1E2022` / `#FFFFFF` (active, rank #1)
+- Match a badge's hue to the highlight card or column it refers to.
+
+### 8. Data Tables
+- **No grey surfaces.** Header row uses a lavender wash `#F5F3FF`; group/section rows use `#FAF9FF`; body rows sit on white `#FFFFFF`.
+- **Dividers**: hairline `rgba(24,28,30,0.06)` only between rows, no vertical lines, no outer border; the card shadow defines the edge.
+- **Row hover**: `#FAF9FF`.
+- **Rank chips**: lilac pill (`#F5F3FF` / `#4029BA`); rank #1 is charcoal.
+- **Score bars**: pill track `#EFF2F5`, fill lilac `#D9D7F8` (stronger `#C6BFFF` for the leader), value in `#181C1E` centered on top. Thin category bars use `#6C5CE7`.
+- **Threshold keys**: ≥75 mint `#CBEBC3`, 40–74 sky `#D2ECFE`, <40 blush `#FCE3DD`, always with the number printed.
+- **Checks / missing**: ✓ in a 22px mint circle; missing data is `—` in `#5D5E61`.
+- **Positive / negative text**: `#2B6A24` / `#C4362A` (both ≥5:1 on white), always paired with ▲ ▼, + −, or ★.
+- **Table spacing:** rows 12–16px vertical padding; the last row of a card gets ≥24px bottom padding so content never touches the card edge; row labels align to the centre line of the bar or value beside them; reserve fixed slots (e.g. the `±` column) even when empty so bars keep one width down the column.
+- **Light mode only.** Pages do not follow the OS dark setting.
+- **Model column header** (compare tables): stacked, top-left aligned in every column. 40px icon tile (`12px` radius, pastel fill, logo 24px) → model name → one-line tag.
+  - **Name never wraps.** One line, `title-md` 16px / 600, shrinks with the column down to 12px, then ellipsis. Full official name goes in `title=""`.
+  - **Use the short name** (family + version: `Typhoon OCR 2`, `OpenThai 2.0`, `Azure Layout`). Variant, size and vendor move to the tag.
+  - **Tag format:** `Provider · Size · Deployment`, e.g. `SCB 10X · 2B · Local`, `Google · Cloud API`. `body-sm` 12px, `#5D5E61`, one line.
+  - Never center the icon against a wrapping name.
+
+### 9. Article Frame (long-form text)
+- Long-form text always sits in a **white document card** (`#FFFFFF`, 24px radius, Level 1 shadow), never directly on the gradient canvas.
+- **Left-aligned** throughout: small outlined tag + date → title (Montserrat 600, 28–40px) → lede (19px, `#44474A`) → hairline divider → TOC (168px, left rail with lilac active bar) + prose column (max 72ch).
+- Prose: 17px / 1.8, paragraphs 20px apart, `h2` 22px with 56px space above. Links ink-coloured with a 2px lilac underline. List markers `#6C5CE7`.
+- Callout: lavender wash `#F5F3FF`, 16px radius, 4px lilac bar on the left, no border.
+
+### 10. Article Cards
+- Pastel card (`#F1EEFC` lilac, `#E6F3FD` sky, `#E8F6E5` mint, `#FCEBE7` blush), 20px radius, 24px padding, min height 280px.
+- Top row: 64px line illustration (charcoal, 2px stroke) left, date right (day 24px / 600 above month 11px uppercase tracked).
+- Title anchored to the bottom (20px / 600), byline below in 12px uppercase `#4029BA`.
+- Hover lifts 2px with Level 2 shadow.

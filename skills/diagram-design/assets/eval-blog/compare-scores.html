@@ -1,0 +1,42 @@
+<style>
+    .cs-head { margin-top: 40px; }
+    .cs-head h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    /* ---------- Compare: scores by task ---------- */
+    .scores-card { margin-top: 16px; padding-bottom: 4px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow-1); overflow: hidden; }
+    .scores { width: 100%; min-width: 800px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+    .scores thead th { background: var(--tint); padding: 14px 16px; text-align: center; font-weight: 600; }
+    .scores thead th:first-child, .scores tbody th { text-align: left; width: 22%; }
+    .scores tbody th { padding: 14px 16px; font-weight: 400; color: var(--muted); vertical-align: top; }
+    .scores td { padding: 12px 16px; border-top: 1px solid var(--rule-soft); vertical-align: top; text-align: center; }
+    .scores tbody th { border-top: 1px solid var(--rule-soft); }
+    .scores td.best { color: var(--up); font-weight: 700; }
+    .scores td.best::after { content: " ★"; font-size: 0.75em; }
+    .scores tr.grp th { background: #FAF9FF; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding: 8px 16px; }
+    .cs-row { display: flex; align-items: center; gap: 12px; }
+    .cs-bar { position: relative; flex: 1; height: 32px; border-radius: 9999px; background: var(--track); overflow: hidden; }
+    .cs-bar i { position: absolute; inset: 0 auto 0 0; width: var(--v); background: #D9D7F8; }
+    .cs-bar b { position: relative; display: block; line-height: 32px; text-align: center; font-weight: 600; color: #181c1e; }
+    .pm { flex: none; width: 4ch; font-size: 0.8125rem; color: var(--soft); }
+    .cs-cost { margin-top: 4px; text-align: left; font-family: var(--font-mono); font-size: 0.75rem; color: var(--soft); }
+    .scores tr.subrow th, .scores tr.subrow td { border-top: 0; padding-top: 6px; padding-bottom: 6px; }
+    /* breathing room: last row of the table and the last sub-row of each group */
+    .scores tbody tr:last-child > * { padding-bottom: 24px; }
+    .scores tr.subrow + tr:not(.subrow) > * { padding-top: 16px; }
+    .scores tbody th { padding-top: 18px; } /* label sits on the bar's centre line */
+    .scores tr.subrow th { padding-top: 6px; }
+    .scores tbody tr:not(:has(.cs-bar, .mini)) > td { padding-top: 18px; } /* text-only rows line up with their label */
+    .scores tr.subrow th span { padding-left: 16px; font-size: 0.875rem; color: var(--soft); }
+    .mini { position: relative; display: grid; grid-template-columns: 1fr auto; font-size: 0.875rem; text-align: left; }
+    .mini b { font-weight: 600; color: var(--ink); }
+    .mini i { grid-column: 1 / -1; display: block; height: 4px; margin-top: 4px; border-radius: 9999px; background: linear-gradient(90deg, #6C5CE7 var(--v), var(--track) var(--v)); }
+</style>
+    <!-- ===== COMPARE (scores by task): rows = tasks, cell = score bar + ± + cost. .subrow = nested categories with mini bars. td.best highlights the winner. ===== -->
+    <section aria-labelledby="cb-title">
+      <div class="cs-head"><h2 id="cb-title">Results by task</h2></div>
+      <div class="scores-card"><div class="table-wrap" role="region" aria-label="Scores by task" tabindex="0">
+        <table class="scores">
+          <thead><tr><th scope="col">Task</th><th scope="col">[Model A]</th><th scope="col">[Model B]</th><th scope="col">[Model C]</th></tr></thead>
+          <tbody><tr><th scope="row">Avg speed / sample</th><td class="best">8.71s</td><td>20.70s</td><td>10.05s</td></tr><tr class="grp"><th scope="rowgroup" colspan="4">By task</th></tr><tr><th scope="row">Task 1 (low)</th><td><div class="cs-row"><div class="cs-bar "><i style="--v:84.5%"></i><b>84.5%</b></div><span class="pm">±0.3</span></div><div class="cs-cost">$0.011</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:84.5%"></i><b>84.5%</b></div><span class="pm">±0.4</span></div><div class="cs-cost">$0.035</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:84.7%"></i><b>84.7%</b></div><span class="pm">±0.1</span></div><div class="cs-cost">$0.0051</div></td></tr><tr><th scope="row">Task 1 (high)</th><td><div class="cs-row"><div class="cs-bar "><i style="--v:85.9%"></i><b>85.9%</b></div><span class="pm">±0.3</span></div><div class="cs-cost">$0.102</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:85.8%"></i><b>85.8%</b></div><span class="pm">±0.5</span></div><div class="cs-cost">$0.062</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:84.7%"></i><b>84.7%</b></div><span class="pm">±0.4</span></div><div class="cs-cost">$0.0081</div></td></tr><tr><th scope="row">Task 2 (low)</th><td><div class="cs-row"><div class="cs-bar "><i style="--v:90.1%"></i><b>90.1%</b></div><span class="pm">±1.4</span></div><div class="cs-cost">$0.0024</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:92.3%"></i><b>92.3%</b></div><span class="pm">±0.7</span></div><div class="cs-cost">$0.011</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:80.2%"></i><b>80.2%</b></div><span class="pm">±2.0</span></div><div class="cs-cost">$0.0018</div></td></tr><tr><th scope="row">Task 3 (low)</th><td><div class="cs-row"><div class="cs-bar "><i style="--v:87.2%"></i><b>87.2%</b></div><span class="pm"></span></div><div class="cs-cost">$0.0053</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:88.1%"></i><b>88.1%</b></div><span class="pm"></span></div><div class="cs-cost">$0.021</div></td><td><div class="cs-row"><div class="cs-bar "><i style="--v:81.9%"></i><b>81.9%</b></div><span class="pm"></span></div><div class="cs-cost">$0.0033</div></td></tr><tr class="subrow"><th scope="row"><span>by category</span></th><td><div class="mini"><span>Single value</span><b>80.4%</b><i style="--v:80.4%"></i></div></td><td><div class="mini"><span>Single value</span><b>80.9%</b><i style="--v:80.9%"></i></div></td><td><div class="mini"><span>Single value</span><b>70.9%</b><i style="--v:70.9%"></i></div></td></tr><tr class="subrow"><th scope="row"><span></span></th><td><div class="mini"><span>Transcription</span><b>96.6%</b><i style="--v:96.6%"></i></div></td><td><div class="mini"><span>Transcription</span><b>98.5%</b><i style="--v:98.5%"></i></div></td><td><div class="mini"><span>Transcription</span><b>96.7%</b><i style="--v:96.7%"></i></div></td></tr></tbody>
+        </table>
+      </div></div>
+    </section>

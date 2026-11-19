@@ -1,0 +1,30 @@
+<style>
+    /* ---------- Leaderboard: ranked columns ---------- */
+    .lc { margin-top: 40px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); padding: 24px; }
+    .lc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 24px; }
+    .lc-head h2 { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+    .lc-head p { font-size: 0.8125rem; color: var(--soft); }
+    .lc-cols { list-style: none; display: flex; align-items: flex-end; gap: 16px; height: 280px; overflow-x: auto; padding-bottom: 4px; }
+    .lc-col { flex: 1 0 88px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; text-align: center; }
+    .lc-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .lc-bar { width: 100%; max-width: 72px; height: var(--v); min-height: 8px; border-radius: 16px 16px 6px 6px; background: var(--soft); }
+    .lc-col.top .lc-bar { background: var(--accent); }
+    .lc-rank { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; background: var(--paper-2); font-size: 0.8125rem; font-weight: 600; }
+    .lc-col.top .lc-rank { background: var(--accent); color: var(--on-accent); }
+    .lc-name { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; min-height: 2.6em; }
+    @media (prefers-reduced-motion: no-preference) { .lc-bar { transition: height .4s ease; } }
+</style>
+    <!-- ===== LEADERBOARD (ranked columns): 4-8 items, sorted desc, left to right. Bar height = score. ===== -->
+    <section class="lc" aria-labelledby="lc-title">
+      <div class="lc-head">
+        <h2 id="lc-title">Leaderboard</h2>
+        <p>[EDIT: metric · สูงกว่าดีกว่า]</p>
+      </div>
+      <ol class="lc-cols">
+        <li class="lc-col top"><span class="lc-val">92.0</span><div class="lc-bar" style="--v:92%"></div><span class="lc-rank">1</span><span class="lc-name">[Model A]</span></li>
+        <li class="lc-col"><span class="lc-val">88.4</span><div class="lc-bar" style="--v:88%"></div><span class="lc-rank">2</span><span class="lc-name">[Model B]</span></li>
+        <li class="lc-col"><span class="lc-val">81.7</span><div class="lc-bar" style="--v:82%"></div><span class="lc-rank">3</span><span class="lc-name">[Model C]</span></li>
+        <li class="lc-col"><span class="lc-val">74.2</span><div class="lc-bar" style="--v:74%"></div><span class="lc-rank">4</span><span class="lc-name">[Model D]</span></li>
+        <li class="lc-col"><span class="lc-val">66.0</span><div class="lc-bar" style="--v:66%"></div><span class="lc-rank">5</span><span class="lc-name">[Model E]</span></li>
+      </ol>
+    </section>

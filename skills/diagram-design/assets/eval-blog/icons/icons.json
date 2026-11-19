@@ -1,0 +1,8 @@
+{
+  "_note": "Local copies (96px PNG) of provider icons. Sources are third-party logos; keep them for attribution of model names only. Add a new icon: save icons/<name>.png and add it here. paddle: no source URL given yet.",
+  "gemini":   {"file": "gemini.png",   "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLK-VSsKCCSvYoIlNjsE-Xmioj6V25LZ9z5z4bbJzz4Q&s"},
+  "typhoon":  {"file": "typhoon.png",  "source": "https://opentyphoon.ai/images/favicon.ico"},
+  "azure":    {"file": "azure.png",    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh2Xim9ry2rYHMwORCy4ucz_s96uq0yabAm92_iokGow&s=10"},
+  "openthai": {"file": "openthai.png", "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCe3pdrf80TfJKsGvRwISfTDpUTByk9jHuvfygdMHOKNfPWr11b9dOyVA&s=10"},
+  "paddle":   {"file": null,           "source": null}
+}
