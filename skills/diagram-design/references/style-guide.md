@@ -16,17 +16,17 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 
 | Role | Purpose | Default (light) | Default (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#f5f5f5` (white-smoke) | `#2d3142` (jet-black) |
-| `paper-2` | Diagram container bg, secondary fill | `#ececec` | `#393e53` |
-| `ink` | Primary text, primary stroke | `#2d3142` (jet-black) | `#f5f5f5` (white-smoke) |
-| `ink-strong` | High-contrast text on warm accent fills | `#111111` | `#111111` |
-| `muted` | Secondary text, default arrow stroke | `#4f5d75` (blue-slate) | `#bfc0c0` (silver) |
-| `soft` | Sublabels, boundary labels | `#5a6580` | `#949eb2` |
-| `rule` | Hairline borders | `rgba(45,49,66,0.12)` | `rgba(245,245,245,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#bfc0c0` (silver) | `rgba(191,192,192,0.25)` |
-| `accent` | Focal / 1–2 max per diagram | `#bf4520` (burnt-tangerine) | `#f08a59` |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(191,69,32,0.08)` | `rgba(240,138,89,0.10)` |
-| `link` | HTTP/API calls, external arrows | `#2e5aa8` | `#739fdf` |
+| `paper` | Page background, default node fill | `#f7fafc` (surface) | `#181c1e` |
+| `paper-2` | Diagram container bg, secondary fill | `#ebeef0` | `#2d3133` |
+| `ink` | Primary text, primary stroke | `#181c1e` | `#f7fafc` |
+| `ink-strong` | High-contrast text on accent fills | `#ffffff` | `#06080a` |
+| `muted` | Secondary text, default arrow stroke | `#44474a` | `#c5c6ca` |
+| `soft` | Sublabels, boundary labels | `#5d5e61` | `#9a9da1` |
+| `rule` | Hairline borders | `rgba(24,28,30,0.12)` | `rgba(247,250,252,0.12)` |
+| `rule-solid` | Stronger borders, baselines | `#c5c6ca` | `rgba(197,198,202,0.25)` |
+| `accent` | Focal / 1–2 max per diagram | `#5644d0` (violet) | `#a89cff` |
+| `accent-tint` | Fill for accent-bordered boxes | `rgba(86,68,208,0.08)` | `rgba(168,156,255,0.12)` |
+| `link` | HTTP/API calls, external arrows | `#1a6fb5` | `#7db8f0` |
 
 > **Brand palette source:** this skin maps to a five-color brand palette: `jet-black #2d3142`, `silver #bfc0c0`, `white-smoke #f5f5f5`, `atomic-tangerine`, `blue-slate #4f5d75`. The light `accent` is not the raw brand tangerine. Raw atomic-tangerine reads 2.86:1 on `paper`, too faint for an arrow or a label, so the skin uses `#bf4520`, the same hue darkened until it clears 4.5:1 as text. The `soft`, `rule`, and `link` tokens are derived (a darker slate, ink at opacity, and a saturated variant in the blue-slate hue family) to cover roles the brand palette doesn't name directly. Every derived value is held to the contrast contract below.
 
@@ -48,7 +48,7 @@ Every token must clear the threshold for each role it plays, against the backgro
 
 ### Inversion rule (light → dark)
 
-Any `rgba(45,49,66, X)` in light becomes `rgba(245,245,245, X)` in dark. Same opacities, RGB flipped. The accent gets a slight hue-shift brighter to read on dark paper.
+Any `rgba(24,28,30, X)` in light becomes `rgba(247,250,252, X)` in dark. Same opacities, RGB flipped. The accent gets a slight hue-shift brighter to read on dark paper.
 
 ### Series palette (multi-series chart types only)
 
@@ -56,11 +56,13 @@ A small set of desaturated, editorial-tone colors for chart types that genuinely
 
 | Token | Light | Dark | Notes |
 |---|---|---|---|
-| `series-1` | `#7c8f6f` (sage) | `#9caf8f` | Non-focal series |
-| `series-2` | `#5e7a9b` (dusty-blue) | `#82a0c0` | Non-focal series |
-| `series-3` | `#b8915a` (mustard) | `#d3ad7a` | Non-focal series |
-| `series-4` | `#9c6b50` (rust-brown) | `#b88670` | Non-focal series |
-| `series-5` | `#6e6479` (slate) | `#8d8298` | Non-focal series |
+| `series-1` | `#439cf5` (azure) | `#7db8f0` | Non-focal series |
+| `series-2` | `#906cd7` (violet) | `#b49cec` | Non-focal series |
+| `series-3` | `#c488bf` (orchid) | `#d9a8d4` | Non-focal series |
+| `series-4` | `#44aad2` (cyan) | `#7cc6e4` | Non-focal series |
+| `series-5` | `#5bbf50` (mint) | `#8bd882` | Non-focal series |
+
+**Extended pastels (surfaces only, from `design.md`):** `#E8E0F9` lavender, `#E0EEE9` seafoam, `#E7C7D5` rose, `#BBD3F2` powder-blue, plus the track surfaces `#D9D7F8`, `#D2ECFE`, `#DDF5D8`, `#FCE3DD`. Use as card/node fills or chart bands behind `ink` text, never as text or thin strokes.
 
 Fills sit at `0.18` opacity light, `0.22` dark; strokes use the full color. **Don't backfill these tokens to non-chart types** — architecture, swimlane, etc. continue to use muted-ink variants. The series palette is opt-in for diagrams where overlapping shapes demand distinguishable color, not a license to add color elsewhere.
 
@@ -88,17 +90,23 @@ A self-contained palette for the terminal-window primitive (see [primitive-termi
 
 | Role | Family | Size | Weight | Usage |
 |---|---|---|---|---|
-| `title` | Instrument Serif | 1.75rem | 400 | Page H1 |
-| `node-name` | Geist (sans) | 12px | 600 | Human-readable labels |
+| `title` | Montserrat | 1.75rem | 700 | Page H1 |
+| `node-name` | Inter (sans) | 12px | 600 | Human-readable labels |
 | `sublabel` | Geist Mono | 9px | 400 | Port, protocol, URL, field type |
 | `eyebrow` | Geist Mono | 7–8px | 500, tracked 0.18em, uppercase | Type tags, axis labels |
 | `arrow-label` | Geist Mono | 8px | 400, tracked 0.06em | Arrow annotations |
-| `callout` | Instrument Serif *italic* | 14px | 400 | Editorial asides only |
+| `callout` | Montserrat *italic* | 14px | 400 | Editorial asides only |
+
+### Custom skin: Pastel Kinetic (this fork)
+
+Source: `design.md` at the project root. Families: `Montserrat` (title/callout), `Inter` (node names, body), `Sarabun` (Thai, listed right after the Latin face in every stack), `Geist Mono` (technical sublabels). Pastel track colors for charts and series: lilac `#6C5CE7`, sky `#3B9BF8`, mint `#5BBF50`, coral `#F27A62`. Radii favor soft shapes (cards 16–24, pills full).
+
+**Thai labels:** `<text font-family="'Inter', 'Sarabun', sans-serif">` and titles `'Montserrat', 'Sarabun', sans-serif`. Thai has no uppercase and sits tall: floor of 12px, budget about 0.55em per character, and keep eyebrows or arrow labels in Latin or switch them to 12px Sarabun weight 500 with no tracking.
 
 ### Font stack
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;1,400&family=Sarabun:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
 ```
 
 ### Font source
@@ -226,7 +234,7 @@ Four options:
 - **Contrast**: every text token (`ink`, `muted`, `soft`, `link`, and `accent`) must clear 4.5:1 on `paper`, in both skins. See the [contrast contract](#contrast-contract); `scripts/verify-contrast.py` checks it.
 - **One accent**: pick one color for `accent`. Two accents erases the focal signal.
 - **No rainbow palette**: if your brand ships 8 colors, pick 3 (paper, ink, accent). The rest become `muted` variants.
-- **Serif + sans + mono**: three families, not more. If brand typography is all sans, keep Instrument Serif for `title` and `callout` anyway — the contrast is load-bearing.
-- **Paper is warm-neutral, not pure white**: pure white turns the design sterile. Pick a cream, bone, or light grey with a hint of warmth.
+- **Serif + sans + mono**: three families, not more. If brand typography is all sans, keep a distinct display face (Montserrat here) for `title` and `callout`.
+- **Paper is never pure white**: this fork uses a cool tint (`#f7fafc`); white `#ffffff` is reserved for cards (`backend` nodes).
 - **Dot pattern is optional, not default**: the 22×22 dot pattern is an opt-in "dotted paper" variant (good for long-form editorial hero diagrams). The default background is a clean `paper` fill, no pattern. When the pattern is enabled, it should sit at ~10% opacity of `ink` on `paper` — visible but quiet.
 - **Container is clean by default**: the diagram sits directly on the page paper, no secondary container background or border. A framed variant (`paper-2` bg + `rule` border + 8px radius + padding) is available as an opt-in for card-heavy layouts, but don't reach for it by default — the extra chrome fights the figure.
